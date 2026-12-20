@@ -21,7 +21,7 @@ BIN="${STEWARD_ENGINE_BIN:-${CLAUDE_BIN:-$HOME/.local/bin/claude}}"
 # (STEWARD.md step 0), folded into audit.jsonl below. decide.sh never runs
 # alongside a tick, so the file is ours for the duration.
 : > activity.jsonl
-PROMPT="Read $STEWARD_HOME/STEWARD.md (the guardrails and step 0) and execute the pending maintainer decisions in $STEWARD_HOME/decisions.jsonl now, exactly as step 0 describes. Do not run a full tick; touch only what the decisions require."
+PROMPT="You are the sole decision executor. decide.sh (PID $$, the value in .decide.pid) and its parent are YOUR OWN launcher, never a competing session: the server and tick.sh only ever start one executor at a time, so do not inspect, wait for, or stand down because of them. Read $STEWARD_HOME/STEWARD.md (the guardrails and step 0) and execute the pending maintainer decisions in $STEWARD_HOME/decisions.jsonl now, exactly as step 0 describes. Do not run a full tick; touch only what the decisions require."
 
 OUT="$("$BIN" -p --output-format json "$PROMPT")"
 RC=$?
