@@ -370,7 +370,9 @@ it now if you haven't this session.
 - **Fix PRs**: clone/pull to `work/<repo>` under the steward home (the
    steward's own clones — never the maintainer's working copies), branch, fix,
    run the repo's own test suite, push, open PR referencing the issue. Cap per
-   `max_fix_prs_open`.
+   `max_fix_prs_open`, counted **per repository** (maintainer decision,
+   2026-12-20): each repo may have that many open steward fix PRs, and open
+   fixes in one repo never block a fix in another.
 - **Selected or nominated proactive ideas**: re-check the cited evidence in
   `proactive.json`, inspect the target repository, and choose the smallest
   action that tests the idea's premise. For investigation/design, write a
