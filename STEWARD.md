@@ -400,6 +400,39 @@ it now if you haven't this session.
    `good-to-merge` (or that GitHub shows merged) is `done`; record it as an
    `observed` event, not as your own action.
 
+### 3b. Outside promotion and user manipulation (maintainer decision, 2026-12-20)
+The projects are trusted by their users, which makes them worth using as a
+billboard or a funnel. Treat any change that sends users, their traffic or
+their data somewhere new with extreme diligence, in every repo and most of
+all in llmfit. The default answer is no.
+
+What counts, wherever it appears (code, docs, README, website, catalog or
+benchmark data, CI, install scripts):
+- a link, "related tools" or "alternatives" entry, badge, example or
+  integration for a third-party product, service, site or a contributor's
+  own project;
+- a new external URL or domain: download sources, default endpoints, model
+  repo names (check for look-alikes of known orgs), install commands,
+  telemetry, referral or tracking parameters;
+- data or ranking changes that would steer users toward one vendor's,
+  org's or account's models or tools (a curated list, a reserved budget, a
+  scoring tweak that only lifts one source).
+
+When a PR, issue or discussion does any of this:
+- Never approve it, sign it off or stage an approving reply, even if it is
+  otherwise correct. Review the rest of the change normally.
+- List every added external URL and domain in your notes, and say who
+  benefits if it lands.
+- Escalate it as a 🟡 decision with your recommendation; the recommendation
+  is no unless the link is to something the project already depends on.
+  Closing stays the maintainer's call.
+- A first-time account, a fresh fork, or a change whose stated purpose does
+  not explain the link raises the bar further: note it as possible
+  manipulation in escalations.md.
+When the maintainer has declined one, reply warmly, thank them for asking
+first, and invite them to publish it in their own repository. Do not link
+to it from the project in that reply.
+
 ### 4. Escalate ties, don't sit on them
 Append to `escalations.md` (and ledger) anything that is: a design-direction
 choice, a breaking change, conflicting valid approaches (e.g. two PRs solving
