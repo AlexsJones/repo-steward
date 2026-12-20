@@ -26,7 +26,7 @@ limits:
   substantive_items_per_tick: 4   # deep PR reviews / repro attempts / fix PRs
   light_items_per_tick: 12        # labels, triage classification, delta re-reviews
   min_conversation_actions_per_tick: 2  # keep issues/discussions from starving behind PRs
-  max_fix_prs_open: 3             # steward-authored fix PRs in flight at once
+  max_fix_prs_open: 3             # steward-authored fix PRs in flight at once, per repo
   # Reserved incremental steps for selected Insights work after urgent
   # conversations/delta reviews and before general backlog drain. Separate
   # cap; 0 records selections but performs no work.

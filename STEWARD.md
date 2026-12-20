@@ -371,7 +371,9 @@ it now if you haven't this session.
 - **Fix PRs**: clone/pull to `work/<repo>` under the steward home (the
    steward's own clones — never the maintainer's working copies), branch, fix,
    run the repo's own test suite, push, open PR referencing the issue. Cap per
-   `max_fix_prs_open`.
+   `max_fix_prs_open`, counted **per repository** (maintainer decision,
+   2026-12-20): each repo may have that many open steward fix PRs, and open
+   fixes in one repo never block a fix in another.
 - **Selected or nominated proactive ideas**: re-check the cited evidence in
   `proactive.json`, inspect the target repository, and choose the smallest
   action that tests the idea's premise. For investigation/design, write a
@@ -423,8 +425,17 @@ it now if you haven't this session.
    as a delta re-review (light item, ordered with rule 1 below): re-read the
    diff at the current head and, if it holds, post a short approval ending
    "Good to merge"; otherwise say what still remains. `blocked` lists approvals
-   whose CI run GitHub is holding for the maintainer's approval; nothing you
-   can do there, do not re-review them until the run has happened. `stuck`
+   whose CI run GitHub is holding for approval ("Approve and run"). Standing
+   maintainer decision (2026-12-20): approve held workflow runs on PRs the
+   steward has approved (ledger verdict `approve-recommend`), as long as the
+   PR touches no workflow file. Before each approval, check the PR's
+   current file list (`gh api repos/<o>/<r>/pulls/<n>/files`): if any path is
+   under `.github/workflows/` or `.github/actions/`, leave the run held for
+   the maintainer and note it on the ledger item. Approve only runs on the
+   PR's current head (`gh api -X POST repos/<o>/<r>/actions/runs/<id>/approve`),
+   record one `observed` activity event per PR naming the runs, and do
+   not re-review until the run has happened. Runs on PRs the steward has not
+   approved, or that touch a workflow file, still need the maintainer. `stuck`
    lists a PR whose latest two good-to-merge attempts both failed. Escalate
    that PR once, quoting both failure details, and remember the escalation on
    the ledger item so a later tick does not file it again while the same
